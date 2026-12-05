@@ -15,6 +15,7 @@ import {
   Megaphone,
   FileText,
   Newspaper,
+  GitCommitHorizontal,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -40,6 +41,7 @@ const MAIN_MENU_CONFIG = [
   { key: 'nav.knowledgeGraph', defaultTitle: '知識圖譜', url: '/knowledge-graph', icon: Share2 },
   { key: 'nav.member', defaultTitle: '團隊資訊', url: '/member', icon: Users },
   { key: 'nav.apiDocs', defaultTitle: 'API 文件', url: '/api', icon: BookOpen },
+  { key: 'nav.version', defaultTitle: '版本記錄', url: '/version', icon: GitCommitHorizontal },
 ];
 
 const ADMIN_MENU_CONFIG = [

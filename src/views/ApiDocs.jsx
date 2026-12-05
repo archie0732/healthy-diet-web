@@ -87,7 +87,7 @@ const ApiDocs = () => {
     return (
       <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="rounded-[28px] border border-rose-200 bg-rose-50 p-8 text-sm font-semibold text-rose-700 shadow-sm">
-          {isEn ? `Failed to load Rust `/openapi.yml`: ${error}` : `無法載入 Rust `/openapi.yml`：${error}`}
+          {isEn ? `Failed to load Rust /openapi.yml: ${error}` : `無法載入 Rust /openapi.yml：${error}`}
         </div>
       </div>
     );

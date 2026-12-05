@@ -10,6 +10,7 @@ import Profile from './views/Profile';
 import Member from './views/Member';
 import ApiDocs from './views/ApiDocs';
 import Privacy from './views/Privacy';
+import VersionView from './views/VersionView';
 import LoginView from './views/LoginView';
 import RegisterView from './views/RegisterView';
 import NewsListView from './views/NewsListView';
@@ -238,6 +239,7 @@ export default function App() {
             <Route path="/knowledge-graph" element={<KnowledgeGraphView apiFetch={apiFetch} role={role} />} />
             <Route path="/api" element={<ApiDocs />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/version" element={<VersionView />} />
 
             <Route
               path="/admin"

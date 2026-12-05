@@ -52,7 +52,7 @@ const compressImage = (file, maxWidth = 1024, maxHeight = 1024, quality = 0.8) =
 };
 
 const Diet = ({ apiFetch, showNotification }) => {
-  const { t, isEn } = useLanguage();
+  const { isEn } = useLanguage();
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [result, setResult] = useState(null);
@@ -107,7 +107,7 @@ const Diet = ({ apiFetch, showNotification }) => {
       setResult(data);
       showNotification(isEn ? 'Test meal analyzed successfully!' : '測試圖片分析完成！');
       fetchHistory();
-    } catch (err) {
+    } catch {
       showNotification(isEn ? 'Test meal analysis failed' : '測試圖片分析失敗', 'error');
     } finally {
       setIsAnalyzing(false);

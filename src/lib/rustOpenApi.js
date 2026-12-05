@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import yaml from 'js-yaml';
-import { buildApiUrl } from '@/lib/api';
+import { API_PREFIX, buildApiUrl } from './api.js';
 
 export const OPENAPI_PROXY_PATH = buildApiUrl('/openapi.yml');
 
@@ -230,7 +230,9 @@ const buildNotes = (capabilities) => [
 ];
 
 const normalizeServerUrls = (servers) => [
-  { label: 'Rust API', value: OPENAPI_PROXY_PATH.replace(/\/openapi\.yml$/, ''), tone: 'emerald' },
+  // The spec is proxied at /openapi.yml (site root), but API calls go through
+  // the /api prefix, so show that as the base URL rather than the spec's own path.
+  { label: 'Rust API', value: API_PREFIX, tone: 'emerald' },
   ...(Array.isArray(servers)
     ? servers.map((server, index) => ({
         label: server?.description || `Server ${index + 1}`,

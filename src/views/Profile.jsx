@@ -417,19 +417,23 @@ const Profile = ({ user, apiFetch, showNotification, fetchProfile, handleLogout 
   );
 };
 
-const ProfileInput = ({ label, icon: Icon, type = "text", value, onChange, disabled }) => (
-  <div className="space-y-2">
-    <label className="text-xs font-black text-slate-400 uppercase ml-2 flex items-center gap-1">
-      <Icon size={14} /> {label}
-    </label>
-    <input
-      type={type}
-      value={value}
-      onChange={e => onChange(e.target.value)}
-      disabled={disabled}
-      className="w-full px-5 py-4 border-2 border-slate-100 rounded-3xl bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none font-bold transition-all shadow-inner disabled:opacity-60 disabled:cursor-not-allowed"
-    />
-  </div>
-);
+const ProfileInput = ({ label, icon, type = "text", value, onChange, disabled }) => {
+  const Icon = icon;
+
+  return (
+    <div className="space-y-2">
+      <label className="text-xs font-black text-slate-400 uppercase ml-2 flex items-center gap-1">
+        <Icon size={14} /> {label}
+      </label>
+      <input
+        type={type}
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        disabled={disabled}
+        className="w-full px-5 py-4 border-2 border-slate-100 rounded-3xl bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none font-bold transition-all shadow-inner disabled:opacity-60 disabled:cursor-not-allowed"
+      />
+    </div>
+  );
+};
 
 export default Profile;

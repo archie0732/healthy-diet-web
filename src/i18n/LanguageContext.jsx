@@ -1,11 +1,10 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { LanguageContext } from './context';
 import zh from './translations/zh';
 import en from './translations/en';
 
 const STORAGE_KEY = 'healthy_diet_lang';
 const translations = { zh, en };
-
-const LanguageContext = createContext(null);
 
 const resolveTranslation = (dict, key) => {
   if (!dict || !key) return null;
@@ -80,12 +79,4 @@ export const LanguageProvider = ({ children }) => {
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-};
-
-export const useLanguage = () => {
-  const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
 };

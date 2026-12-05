@@ -1,5 +1,8 @@
+/* global process */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import { PassThrough, Readable } from 'node:stream';
 
 import {
