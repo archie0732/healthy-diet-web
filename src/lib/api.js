@@ -1,3 +1,6 @@
+/** Same-origin prefix the browser uses for API calls (vite proxy in dev, vercel rewrite in prod). */
+export const API_PREFIX = '/api';
+
 export const normalizePath = (path) => {
   if (typeof path !== 'string' || !path.trim()) return '/';
   return path.startsWith('/') ? path : `/${path}`;
@@ -12,7 +15,7 @@ export const buildApiUrl = (path) => {
   const normalizedPath = normalizePath(path);
 
   if (normalizedPath.startsWith('/admin/')) {
-    return `/api${normalizedPath}`;
+    return `${API_PREFIX}${normalizedPath}`;
   }
 
   return normalizedPath;
