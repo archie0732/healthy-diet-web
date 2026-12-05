@@ -40,7 +40,7 @@ const splitAnnouncementContent = (value) => {
 
   return text
     .split(/\r?\n|•|·|。/)
-    .map((item) => item.replace(/^[\-\s]+/, '').trim())
+    .map((item) => item.replace(/^[-\s]+/, '').trim())
     .filter(Boolean);
 };
 
@@ -83,11 +83,10 @@ const GEMMA_CHECKING_STATUS = { tone: 'checking', label: '檢查中...', detail:
 
 const Dashboard = ({ user, apiFetch }) => {
   const location = useLocation();
-  const { t, isEn } = useLanguage();
+  const { isEn } = useLanguage();
   const loginNonce = sessionStorage.getItem('authLoginNonce') || 'default';
   const [dietRecords, setDietRecords] = useState([]);
   const [_1, setLoading] = useState(true);
-  const [_, setShowWelcomeModal] = useState(false);
   const [guideStep, setGuideStep] = useState(null);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [activeModalTab, setActiveModalTab] = useState('analysis');
@@ -324,7 +323,7 @@ const Dashboard = ({ user, apiFetch }) => {
         const res = await apiFetch(`/api/diet_image`, { method: 'POST', body: JSON.stringify({ record_id: selectedRecord.id }) });
         if (res.image_base64) { setRecordImageBase64(res.image_base64); setImageFetchStatus('success'); }
         else setImageFetchStatus('error');
-      } catch (_) { setImageFetchStatus('error'); }
+      } catch { setImageFetchStatus('error'); }
     }
   };
   const closeUpdateModal = () => {
@@ -548,7 +547,7 @@ const Dashboard = ({ user, apiFetch }) => {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart
-                data={[...dietRecords].slice(0, 10).reverse().map((r, index) => {
+                data={[...dietRecords].slice(0, 10).reverse().map((r) => {
                   const d = safeParseDate(r.created_at);
                   const uniqueDateStr = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 

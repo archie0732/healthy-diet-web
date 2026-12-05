@@ -41,7 +41,7 @@ const MODEL_SOURCE_OPTIONS = [
 ];
 
 const Consult = ({ user, apiFetch, fetchProfile, showNotification }) => {
-  const { t, isEn } = useLanguage();
+  const { isEn } = useLanguage();
   const modelSourceOptions = [
     { value: 'auto', label: isEn ? 'Auto' : '自動' },
     { value: 'google', label: 'Google' },

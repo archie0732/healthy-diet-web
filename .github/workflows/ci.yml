@@ -44,9 +44,6 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
-    # The repo still carries pre-existing eslint errors, so lint reports without
-    # blocking merges. Drop continue-on-error once `npm run lint` is clean.
-    continue-on-error: true
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
