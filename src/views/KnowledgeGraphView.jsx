@@ -99,6 +99,7 @@ const GraphCanvas = ({
   viewport,
   setViewport,
 }) => {
+  const { isEn } = useLanguage();
   const svgRef = useRef(null);
   const dragStateRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -367,6 +368,7 @@ const GraphCanvas = ({
 };
 
 const KnowledgeGraphView = ({ apiFetch, role }) => {
+  const { isEn } = useLanguage();
   const [query, setQuery] = useState('');
   const [maxNodes, setMaxNodes] = useState(12);
   const [sourceTypes, setSourceTypes] = useState(DEFAULT_SOURCE_TYPES);
@@ -475,7 +477,7 @@ const KnowledgeGraphView = ({ apiFetch, role }) => {
     if (!selectedItem) return isEn ? 'Click a node to see neighbors, or an edge in subgraph mode to view evidence.' : '點一下節點看 neighbors，或在子圖模式點關係看 evidence。';
     if (selectedItem.type === 'node') return isEn ? `Viewing node: ${selectedItem.id}` : `目前查看節點 ${selectedItem.id}`;
     return isEn ? `Viewing relation: ${selectedItem.id}` : `目前查看關係 ${selectedItem.id}`;
-  }, [selectedItem]);
+  }, [selectedItem, isEn]);
 
   const toggleSourceType = (value) => {
     setSourceTypes((current) =>
